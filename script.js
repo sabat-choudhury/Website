@@ -3,85 +3,81 @@ gingerCat.className = 'ginger-cat';
 gingerCat.setAttribute('aria-hidden', 'true');
 
 gingerCat.innerHTML = `
-  <svg viewBox="0 0 64 56" fill="none">
-    <path d="M12 29 10 7Q10 3 14 5L27 17
-             Q32 15 37 17L50 5Q54 3 54 7L52 29
-             Q60 48 44 53Q32 57 20 53Q4 48 12 29Z"
-          fill="#ffad57" stroke="#783d26" stroke-width="2"/>
-    <path d="m14 11 2 14 8-7Zm36 0-2 14-8-7Z" fill="#f58488"/>
-    <path d="m25 18 3 7m4-8v8m7-7-3 7M12 32l6 2m34-2-6 2"
-          stroke="#c56224" stroke-width="2.5" stroke-linecap="round"/>
-    <ellipse cx="32" cy="44" rx="13" ry="8" fill="#fff0d5"/>
-    <ellipse cx="16" cy="42" rx="4" ry="2" fill="#e77272"/>
-    <ellipse cx="48" cy="42" rx="4" ry="2" fill="#e77272"/>
-    <g class="ginger-cat-eyes" fill="#39231b">
-      <circle cx="22" cy="35" r="2.5"/>
-      <circle cx="42" cy="35" r="2.5"/>
+  <svg viewBox="0 0 88 94" fill="none">
+    <!-- Stationary body, tail, and paws -->
+    <g stroke="#743a2c" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M57 81Q76 85 77 66Q77 61 81 63Q89 68 80 82Q73 92 57 88Z"
+            fill="#e88435"/>
+      <path d="M25 84Q21 61 35 54H52Q66 64 63 84Z" fill="#ffa64e"/>
+      <path d="M40 60Q51 57 55 73L54 84H33Q32 66 40 60Z"
+            fill="#fff1d8" stroke="none"/>
+      <ellipse cx="33" cy="85" rx="10" ry="6" fill="#fff1d8"/>
+      <ellipse cx="54" cy="85" rx="10" ry="6" fill="#fff1d8"/>
     </g>
-    <path d="M29 40Q32 38 35 40L32 43Z" fill="#b95262"/>
-    <path d="M32 43Q30 47 27 45M32 43Q34 47 37 45"
-          stroke="#783d26" stroke-width="1.4" stroke-linecap="round"/>
+
+    <!-- Oversized head and expressive eyes -->
+    <g class="ginger-cat-head">
+      <path d="M15 37L12 11Q12 6 17 8L35 22Q44 19 53 22L71 8Q76 6 76 11
+               L73 37Q81 49 72 60Q64 70 44 70Q24 70 16 60Q7 49 15 37Z"
+            fill="#ffae58" stroke="#743a2c" stroke-width="2.5"
+            stroke-linejoin="round"/>
+      <path d="M17 15L20 32L29 25ZM71 15L68 32L59 25Z" fill="#f58b98"/>
+      <path d="M36 24L39 31M44 22V30M52 24L49 31M16 39L22 42M72 39L66 42"
+            stroke="#c8642b" stroke-width="3" stroke-linecap="round"/>
+      <path d="M13 52Q22 56 30 52Q38 48 44 53Q50 48 58 52Q66 56 75 52
+               Q70 67 44 68Q18 67 13 52Z" fill="#fff1d8"/>
+
+      <ellipse cx="29" cy="43" rx="9.5" ry="12" fill="#fff9ef"/>
+      <ellipse cx="59" cy="43" rx="9.5" ry="12" fill="#fff9ef"/>
+      <g class="ginger-cat-pupils">
+        <ellipse cx="29" cy="43" rx="6" ry="8.5" fill="#542c32"/>
+        <ellipse cx="59" cy="43" rx="6" ry="8.5" fill="#542c32"/>
+        <circle cx="27" cy="39.5" r="2.4" fill="white"/>
+        <circle cx="57" cy="39.5" r="2.4" fill="white"/>
+        <circle cx="31" cy="47" r="1.1" fill="#ffc3a7"/>
+        <circle cx="61" cy="47" r="1.1" fill="#ffc3a7"/>
+      </g>
+
+      <ellipse cx="19" cy="54" rx="4.6" ry="2.2" fill="#ee8892"/>
+      <ellipse cx="69" cy="54" rx="4.6" ry="2.2" fill="#ee8892"/>
+      <path d="M40 53Q44 50 48 53L44 57Z" fill="#c66a7a"/>
+      <path d="M44 57Q41 62 37 59M44 57Q47 62 51 59"
+            stroke="#743a2c" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
   </svg>
 `;
 
 document.body.append(gingerCat);
 
-const catMotion = matchMedia(
+const catCanTrack = matchMedia(
   '(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)'
 );
-let catX = 0;
-let catY = 0;
-let targetX = 0;
-let targetY = 0;
-let catFrame = 0;
-
-function moveGingerCat() {
-  catX += (targetX - catX) * 0.14;
-  catY += (targetY - catY) * 0.14;
-
-  const arrived = Math.hypot(targetX - catX, targetY - catY) < 0.5;
-  if (arrived) {
-    catX = targetX;
-    catY = targetY;
-  }
-
-  gingerCat.style.transform = `translate3d(${catX}px, ${catY}px, 0)`;
-  catFrame = arrived ? 0 : requestAnimationFrame(moveGingerCat);
-}
 
 window.addEventListener('pointermove', (event) => {
-  if (!catMotion.matches || event.pointerType === 'touch') return;
+  if (!catCanTrack.matches || event.pointerType === 'touch') return;
 
-  if (!gingerCat.classList.contains('is-following')) {
-    const start = gingerCat.getBoundingClientRect();
-    catX = start.left;
-    catY = start.top;
-    gingerCat.classList.add('is-following');
-  }
+  const bounds = gingerCat.getBoundingClientRect();
+  const dx = event.clientX - (bounds.left + bounds.width / 2);
+  const dy = event.clientY - (bounds.top + bounds.height * 0.45);
+  const lookX = Math.max(-1, Math.min(1, dx / 160));
+  const lookY = Math.max(-1, Math.min(1, dy / 160));
 
-  const maxX = window.innerWidth - gingerCat.offsetWidth - 6;
-  const maxY = window.innerHeight - gingerCat.offsetHeight - 6;
-  const nextX = event.clientX + 22 <= maxX
-    ? event.clientX + 22
-    : event.clientX - gingerCat.offsetWidth - 12;
-
-  targetX = Math.max(6, Math.min(nextX, maxX));
-  targetY = Math.max(6, Math.min(event.clientY + 18, maxY));
-
-  if (!catFrame) catFrame = requestAnimationFrame(moveGingerCat);
+  gingerCat.style.setProperty('--cat-tilt', `${lookX * 12}deg`);
+  gingerCat.style.setProperty('--cat-nod', `${lookY * 3}px`);
+  gingerCat.style.setProperty('--cat-eye-x', `${lookX * 2}px`);
+  gingerCat.style.setProperty('--cat-eye-y', `${lookY * 2}px`);
 }, { passive: true });
 
-function parkGingerCat() {
-  cancelAnimationFrame(catFrame);
-  catFrame = 0;
-  gingerCat.classList.remove('is-following');
-  gingerCat.style.removeProperty('transform');
+function resetGingerCat() {
+  gingerCat.style.removeProperty('--cat-tilt');
+  gingerCat.style.removeProperty('--cat-nod');
+  gingerCat.style.removeProperty('--cat-eye-x');
+  gingerCat.style.removeProperty('--cat-eye-y');
 }
 
-document.documentElement.addEventListener('pointerleave', parkGingerCat);
-window.addEventListener('blur', parkGingerCat);
-window.addEventListener('resize', parkGingerCat);
-catMotion.addEventListener('change', parkGingerCat);
+document.documentElement.addEventListener('pointerleave', resetGingerCat);
+window.addEventListener('blur', resetGingerCat);
+catCanTrack.addEventListener('change', resetGingerCat);
 
 const email = document.querySelector('#email');
 const copy = document.querySelector('#copy');
