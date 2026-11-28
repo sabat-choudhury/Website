@@ -271,3 +271,50 @@ footer {
     transition: none;
   }
 }
+
+/* Black-and-white theme */
+:root {
+  --text: #fafafa;
+  --muted: #bdbdbd;
+  --accent: #fff;
+  --line: #ffffff35;
+  background: #090909;
+}
+
+body {
+  background: radial-gradient(ellipse at 80% 10%, #292929, transparent 38rem), #090909;
+}
+
+.top { background: #111; }
+nav a:hover,
+nav a[aria-current="page"] { background: #ffffff21; }
+:focus-visible { outline-color: #fff; }
+
+.panel {
+  background: linear-gradient(135deg, #242424, #121212);
+}
+
+.circuit {
+  background-image:
+    linear-gradient(#ffffff19 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff19 1px, transparent 1px);
+  background-color: #111;
+}
+
+.circuit::before {
+  background: radial-gradient(circle, #ffffff55, transparent 62%);
+}
+
+.chip {
+  border-color: #ffffff91;
+  background: linear-gradient(145deg, #5c5c5c, #191919);
+  box-shadow: 0 0 0 8px #ffffff24, 0 0 2rem #ffffff38;
+}
+
+.primary { background: #fff; color: #111; }
+.primary:hover { background: #e1e1e1; box-shadow: 0 0 1.4rem #ffffff38; }
+
+.ginger-cat {
+  width: clamp(4rem, 8vw, 5rem);
+  filter: grayscale(1) drop-shadow(0 3px 5px #0008);
+}
