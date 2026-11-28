@@ -4,49 +4,50 @@ gingerCat.setAttribute('aria-hidden', 'true');
 
 gingerCat.innerHTML = `
   <svg viewBox="0 0 88 94" fill="none">
-    <!-- Stationary body, tail, and paws -->
-    <g stroke="#743a2c" stroke-width="2.5" stroke-linejoin="round">
+    <!-- Body and paws stay still -->
+    <g stroke="#743a2c" stroke-width="2.4" stroke-linejoin="round">
       <path d="M57 81Q76 85 77 66Q77 61 81 63Q89 68 80 82Q73 92 57 88Z"
             fill="#e88435"/>
       <path d="M25 84Q21 61 35 54H52Q66 64 63 84Z" fill="#ffa64e"/>
-      <path d="M40 60Q51 57 55 73L54 84H33Q32 66 40 60Z"
-            fill="#fff1d8" stroke="none"/>
       <ellipse cx="33" cy="85" rx="10" ry="6" fill="#fff1d8"/>
       <ellipse cx="54" cy="85" rx="10" ry="6" fill="#fff1d8"/>
     </g>
 
-    <!-- Oversized head and expressive eyes -->
     <g class="ginger-cat-head">
-      <path d="M15 37L12 11Q12 6 17 8L35 22Q44 19 53 22L71 8Q76 6 76 11
-               L73 37Q81 49 72 60Q64 70 44 70Q24 70 16 60Q7 49 15 37Z"
-            fill="#ffae58" stroke="#743a2c" stroke-width="2.5"
-            stroke-linejoin="round"/>
-      <path d="M17 15L20 32L29 25ZM71 15L68 32L59 25Z" fill="#f58b98"/>
-      <path d="M36 24L39 31M44 22V30M52 24L49 31M16 39L22 42M72 39L66 42"
-            stroke="#c8642b" stroke-width="3" stroke-linecap="round"/>
-      <path d="M13 52Q22 56 30 52Q38 48 44 53Q50 48 58 52Q66 56 75 52
-               Q70 67 44 68Q18 67 13 52Z" fill="#fff1d8"/>
+      <path d="M14 33Q7 26 5 14Q19 13 28 23Q44 17 60 23
+               Q69 13 83 14Q81 26 74 33Q86 44 81 57
+               Q76 73 44 74Q12 73 7 57Q2 44 14 33Z"
+            fill="#ffad58" stroke="#743a2c" stroke-width="2.4"/>
+      <path d="M10 18Q20 18 25 25L17 29ZM78 18Q68 18 63 25L71 29Z"
+            fill="#f78f91"/>
+      <path d="M34 23L38 30M44 21V29M54 23L50 30"
+            stroke="#c76632" stroke-width="3" stroke-linecap="round"/>
 
-      <ellipse cx="29" cy="43" rx="9.5" ry="12" fill="#fff9ef"/>
-      <ellipse cx="59" cy="43" rx="9.5" ry="12" fill="#fff9ef"/>
+      <path d="M9 54Q20 47 34 52Q44 56 54 52Q68 47 79 54
+               Q74 72 44 72Q14 72 9 54Z"
+            fill="#fff0d7"/>
+
+      <ellipse cx="25" cy="43" rx="14" ry="12" fill="#8d4934"/>
+      <ellipse cx="63" cy="43" rx="14" ry="12" fill="#8d4934"/>
       <g class="ginger-cat-pupils">
-        <ellipse cx="29" cy="43" rx="6" ry="8.5" fill="#542c32"/>
-        <ellipse cx="59" cy="43" rx="6" ry="8.5" fill="#542c32"/>
-        <circle cx="27" cy="39.5" r="2.4" fill="white"/>
-        <circle cx="57" cy="39.5" r="2.4" fill="white"/>
-        <circle cx="31" cy="47" r="1.1" fill="#ffc3a7"/>
-        <circle cx="61" cy="47" r="1.1" fill="#ffc3a7"/>
+        <ellipse cx="25" cy="43" rx="11" ry="9.5" fill="#221923"/>
+        <ellipse cx="63" cy="43" rx="11" ry="9.5" fill="#221923"/>
+        <circle cx="21" cy="39" r="3.1" fill="#fff"/>
+        <circle cx="59" cy="39" r="3.1" fill="#fff"/>
+        <circle cx="29" cy="47" r="1.4" fill="#eaa690"/>
+        <circle cx="67" cy="47" r="1.4" fill="#eaa690"/>
       </g>
 
-      <ellipse cx="19" cy="54" rx="4.6" ry="2.2" fill="#ee8892"/>
-      <ellipse cx="69" cy="54" rx="4.6" ry="2.2" fill="#ee8892"/>
-      <path d="M40 53Q44 50 48 53L44 57Z" fill="#c66a7a"/>
-      <path d="M44 57Q41 62 37 59M44 57Q47 62 51 59"
-            stroke="#743a2c" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M38 54Q44 51 50 54L44 59Z" fill="#a6545d"/>
+      <path d="M44 59V62M36 64Q44 59 52 64Q44 71 36 64Z"
+            fill="#582d32" stroke="#582d32" stroke-width="1.5"/>
+      <path d="M39 65Q44 63 49 65Q49 71 44 71Q39 71 39 65Z"
+            fill="#f88e9e"/>
+      <path d="M22 56L6 53M22 59L6 62M66 56L82 53M66 59L82 62"
+            stroke="#a4664e" stroke-width="1.2" stroke-linecap="round"/>
     </g>
   </svg>
 `;
-
 document.body.append(gingerCat);
 
 const catCanTrack = matchMedia(
