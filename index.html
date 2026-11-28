@@ -3,87 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Sabat Choudhury, Electrical and Computer Engineering undergraduate at NYU, Class of 2029.">
-  <title>Sabat Choudhury | Engineering Portfolio</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <meta name="description" content="Sabat Choudhury, Electrical and Computer Engineering undergraduate at NYU.">
+  <title>Sabat Choudhury | Portfolio</title>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="script.js?v=3" defer></script>
 </head>
 <body>
-  <header class="wrap top" id="home">
-    <a class="brand" href="#home">Sabat Choudhury<span>.</span></a>
+  <header class="top">
+    <a class="brand" href="index.html">Sabat Choudhury<span>.</span></a>
     <nav aria-label="Main navigation">
-      <a href="#work">Projects</a>
-      <a href="#about">Education</a>
-      <a href="#contact">Contact</a>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="education.html">Education</a>
+      <a href="contact.html">Contact</a>
     </nav>
   </header>
 
   <main class="wrap">
-    <section class="hero" aria-labelledby="intro">
+    <section class="hero panel">
       <div>
-        <p class="label">NYU undergraduate · Class of 2029</p>
-        <h1 id="intro">Hi, I’m Sabat.<br></h1>
-        <p>I study Electrical and Computer Engineering at New York University.</p>
-        <a class="button" href="#work">View projects</a>
+        <p class="eyebrow">NYU · Class of 2029</p>
+        <h1>Hi, I’m <span>Sabat.</span></h1>
+        <p class="lead">I study Electrical and Computer Engineering at New York University.</p>
+        <div class="actions">
+          <a class="button primary" href="projects.html">View projects</a>
+          <a class="button" href="contact.html">Get in touch</a>
+        </div>
       </div>
-      <div class="art" aria-hidden="true"><span>✳</span></div>
-    </section>
 
-    <section id="work">
-      <p class="label">Project placeholders</p>
-      <h2>Projects</h2>
-      <div class="projects">
-        <article>
-          <div class="cover campus" aria-hidden="true">Embedded<br>Systems</div>
-          <div class="card-body">
-            <h3>Project 1</h3>
-            <p>Add.</p>
-            <details>
-              <summary>Project details</summary>
-              <p>Describe what you built, how the hardware and firmware work together, and how you tested it.</p>
-            </details>
-          </div>
-        </article>
-
-        <article>
-          <div class="cover pantry" aria-hidden="true">Digital<br>Logic</div>
-          <div class="card-body">
-            <h3>Project 2</h3>
-            <p>Add</p>
-            <details>
-              <summary>Project details</summary>
-              <p>Explain your design goal, the tools you used, and what you verified in simulation or on hardware.</p>
-            </details>
-          </div>
-        </article>
+      <div class="circuit" aria-hidden="true">
+        <div class="chip">SC</div>
       </div>
     </section>
 
-    <section class="about" id="about">
-      <h2>Education</h2>
-      <div>
-        <p>
-          <strong>New York University</strong><br>
-          Electrical and Computer Engineering Undergraduate<br>
-          Class of 2029
-        </p>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <p class="label">Contact</p>
-      <h2>Let’s talk.</h2>
-      <a class="button" id="email" href="mailto:choudhurysabat@gmail.com">
-        choudhurysabat@gmail.com
+    <div class="tiles">
+      <a class="tile panel" href="projects.html">
+        <strong>Projects</strong>
+        <span>Engineering portfolio</span>
       </a>
-      <button id="copy" type="button" hidden>Copy email</button>
-      <p id="status" role="status"></p>
-    </section>
+      <a class="tile panel" href="education.html">
+        <strong>Education</strong>
+        <span>New York University</span>
+      </a>
+    </div>
   </main>
 
-  <footer class="wrap">
-    <small>Sabat Choudhury · NYU Class of 2029</small>
-    <a href="#home">Back to top</a>
-  </footer>
+  <footer class="wrap">Sabat Choudhury · NYU Class of 2029</footer>
 </body>
 </html>
