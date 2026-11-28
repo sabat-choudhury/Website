@@ -239,3 +239,41 @@ footer {
   *, *::before { animation: none !important; transition: none !important; }
   .cat-corner { width: 3.5rem; justify-content: center; }
 }
+
+.ginger-cat {
+  position: fixed;
+  right: .75rem;
+  bottom: .75rem;
+  z-index: 10;
+  width: 2.75rem;
+  line-height: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px #0006);
+}
+
+.ginger-cat.is-following {
+  top: 0;
+  left: 0;
+  right: auto;
+  bottom: auto;
+}
+
+.ginger-cat svg {
+  display: block;
+  width: 100%;
+}
+
+.ginger-cat-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ginger-blink 4.5s infinite;
+}
+
+@keyframes ginger-blink {
+  0%, 88%, 96%, 100% { transform: scaleY(1); }
+  92% { transform: scaleY(.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ginger-cat-eyes { animation: none; }
+}
