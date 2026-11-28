@@ -235,45 +235,39 @@ footer {
   .circuit { width: min(100%, 16rem); justify-self: center; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before { animation: none !important; transition: none !important; }
-  .cat-corner { width: 3.5rem; justify-content: center; }
-}
-
 .ginger-cat {
   position: fixed;
-  right: .75rem;
+  right: .85rem;
   bottom: .75rem;
   z-index: 10;
-  width: 2.75rem;
+  width: 4rem;
   line-height: 0;
   pointer-events: none;
-  filter: drop-shadow(0 3px 6px #0006);
-}
-
-.ginger-cat.is-following {
-  top: 0;
-  left: 0;
-  right: auto;
-  bottom: auto;
+  filter: drop-shadow(0 3px 5px #0006);
 }
 
 .ginger-cat svg {
   display: block;
   width: 100%;
+  overflow: visible;
 }
 
-.ginger-cat-eyes {
+.ginger-cat-head {
   transform-box: fill-box;
-  transform-origin: center;
-  animation: ginger-blink 4.5s infinite;
+  transform-origin: center bottom;
+  transform: translateY(var(--cat-nod, 0px)) rotate(var(--cat-tilt, 0deg));
+  transition: transform 150ms ease-out;
 }
 
-@keyframes ginger-blink {
-  0%, 88%, 96%, 100% { transform: scaleY(1); }
-  92% { transform: scaleY(.12); }
+.ginger-cat-pupils {
+  transform: translate(var(--cat-eye-x, 0px), var(--cat-eye-y, 0px));
+  transition: transform 120ms ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ginger-cat-eyes { animation: none; }
+  .ginger-cat-head,
+  .ginger-cat-pupils {
+    transform: none;
+    transition: none;
+  }
 }
