@@ -81,7 +81,7 @@
   <main class="wrap">
     <section class="hero" aria-labelledby="intro">
       <p class="label">NYU undergraduate · Class of 2029</p>
-      <h1 id="intro">Hi, I’m Sabat.<em>Electrical &amp; Computer Engineering</em></h1>
+      <h1 id="intro">Hi, I’m Sabat. </h1>
       <p>I study Electrical and Computer Engineering at New York University.</p>
       <div class="actions">
         <a class="button primary" href="#projects">View projects</a>
