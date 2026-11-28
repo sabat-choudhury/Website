@@ -1,2 +1,2 @@
 # Website
-My website!
+:)
