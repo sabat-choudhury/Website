@@ -134,3 +134,110 @@ summary { cursor: pointer; color: var(--accent); font-weight: 650; }
   .art { width: min(100%, 20rem); }
   .about { gap: 0; }
 }
+
+/* Layered background */
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 8% 6%, #ddc7ff 0%, transparent 36rem),
+    radial-gradient(ellipse at 95% 34%, #cbe2ff 0%, transparent 32rem),
+    linear-gradient(160deg, #fbf8ff 0%, #eeeaff 58%, #f5f9ff 100%);
+}
+
+.top {
+  border-bottom-color: #5426a633;
+}
+
+article {
+  background: #ffffffdb;
+  box-shadow: 0 12px 32px #211b3412;
+}
+
+.contact {
+  background: linear-gradient(125deg, #ece0ff, #e3edff);
+  border: 1px solid #ffffff;
+  box-shadow: 0 12px 32px #211b3412;
+}
+
+/* Navigation, project details, and contact buttons */
+nav {
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+nav a,
+summary,
+.button,
+#copy {
+  border-radius: 999px;
+  transition:
+    background-color .18s ease,
+    box-shadow .18s ease,
+    transform .18s ease;
+}
+
+nav a,
+summary {
+  padding: .5rem .9rem;
+  border: 1px solid #6950a94d;
+  background-color: #ffffffb3;
+  color: #452184;
+  font-weight: 650;
+}
+
+summary {
+  display: list-item;
+  width: fit-content;
+  list-style-position: inside;
+}
+
+nav a:hover,
+summary:hover,
+#copy:hover {
+  background-color: #efe4ff;
+  box-shadow: 0 4px 12px #45218420;
+}
+
+.button {
+  border: 1px solid #ffffff40;
+  background: linear-gradient(135deg, #5927ad, #3b2588);
+  color: #fff;
+  box-shadow: 0 6px 16px #45218440;
+}
+
+.button:hover {
+  background: linear-gradient(135deg, #492092, #30206f);
+  color: #fff;
+  box-shadow: 0 9px 20px #45218450;
+  transform: translateY(-2px);
+}
+
+#copy {
+  background-color: #fff;
+}
+
+#email {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+nav a:focus-visible,
+summary:focus-visible,
+.button:focus-visible,
+#copy:focus-visible {
+  outline: 3px solid #452184;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav a,
+  summary,
+  .button,
+  #copy {
+    transition: none;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+}
